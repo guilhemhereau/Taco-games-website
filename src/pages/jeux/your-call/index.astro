@@ -1,0 +1,44 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+---
+
+<Layout
+  title="Your Call — Taco Game"
+  description="Your Call est le jeu mobile de dilemmes et de questions à trancher entre amis. Disponible sur iOS et Android."
+>
+  <div class="max-w-2xl">
+    <a href="/" class="text-sm text-gray-400 hover:text-gray-600 transition-colors">← Accueil</a>
+
+    <div class="mt-6 flex items-center gap-4">
+      <div class="w-16 h-16 bg-orange-100 rounded-2xl flex items-center justify-center text-3xl">📱</div>
+      <div>
+        <h1 class="text-3xl font-bold">Your Call</h1>
+        <p class="text-gray-500 text-sm mt-1">par Taco Game</p>
+      </div>
+    </div>
+
+    <p class="mt-6 text-gray-600 text-lg leading-relaxed">
+      Your Call est un jeu de dilemmes et de questions à trancher en groupe. Chaque round, un joueur doit choisir — et les autres devinent sa réponse. Simple, drôle, et parfait pour animer une soirée.
+    </p>
+
+    <!-- Liens stores -->
+    <div class="mt-8 flex gap-4 flex-wrap">
+      <a href="#" class="inline-flex items-center gap-2 bg-black text-white px-5 py-3 rounded-xl text-sm font-medium hover:bg-gray-800 transition-colors">
+        App Store
+      </a>
+      <a href="#" class="inline-flex items-center gap-2 bg-black text-white px-5 py-3 rounded-xl text-sm font-medium hover:bg-gray-800 transition-colors">
+        Google Play
+      </a>
+    </div>
+
+    <!-- Liens légaux -->
+    <div class="mt-12 pt-8 border-t border-gray-100 flex gap-6 text-sm">
+      <a href="/jeux/your-call/politique-confidentialite" class="text-gray-500 hover:text-gray-900 transition-colors">
+        Politique de confidentialité
+      </a>
+      <a href="/jeux/your-call/regles" class="text-gray-500 hover:text-gray-900 transition-colors">
+        Règles du jeu
+      </a>
+    </div>
+  </div>
+</Layout>

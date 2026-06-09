@@ -1,0 +1,36 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import ProseSection from '../../../components/ProseSection.astro';
+---
+
+<Layout
+  title="Règles du jeu — Classik"
+  description="Comment jouer à Classik ? Découvrez les règles de ce jeu de quiz par Taco Game."
+>
+  <div class="max-w-2xl">
+    <a href="/jeux/classik" class="text-sm text-gray-400 hover:text-gray-600 transition-colors">← Classik</a>
+
+    <h1 class="text-3xl font-bold mt-6">Règles du jeu</h1>
+    <p class="text-gray-500 mt-2">Comment jouer à Classik</p>
+
+    <ProseSection>
+      <h2>Principe</h2>
+      <p>Classik est un jeu de quiz de culture générale. Répondez le plus vite possible aux questions pour marquer des points et battre vos adversaires.</p>
+
+      <h2>Déroulement d'une partie</h2>
+      <ol>
+        <li>Choisissez une catégorie ou lancez un mode aléatoire.</li>
+        <li>Une question s'affiche avec plusieurs propositions.</li>
+        <li>Sélectionnez votre réponse avant la fin du chronomètre.</li>
+        <li>La bonne réponse est révélée avec une explication.</li>
+        <li>Enchaînez les rounds jusqu'à la fin de la partie.</li>
+      </ol>
+
+      <h2>Score</h2>
+      <p>Les réponses correctes rapportent des points. Un bonus de rapidité est attribué si vous répondez dans les premières secondes.</p>
+
+      <h2>Modes de jeu</h2>
+      <p>Jouez en solo pour battre votre meilleur score, ou affrontez des amis en local pour voir qui est le plus calé.</p>
+    </ProseSection>
+  </div>
+</Layout>

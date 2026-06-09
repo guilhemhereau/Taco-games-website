@@ -1,0 +1,68 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog'))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 3);
+---
+
+<Layout
+  title="Taco Game — Studio de jeux mobiles"
+  description="Taco Game crée des jeux mobiles fun et accessibles. Découvrez Your Call et Classik, nos applications disponibles sur iOS et Android."
+>
+  <!-- Hero -->
+  <section class="text-center py-16">
+    <h1 class="text-4xl sm:text-5xl font-bold tracking-tight mb-4">
+      Des jeux mobiles qui font <span class="text-orange-500">bouger les soirées</span>
+    </h1>
+    <p class="text-lg text-gray-500 max-w-xl mx-auto">
+      Taco Game conçoit des jeux pour jouer ensemble, à table ou entre amis. Simple à prendre en main, impossible à lâcher.
+    </p>
+  </section>
+
+  <!-- Jeux -->
+  <section class="mt-8">
+    <h2 class="text-2xl font-bold mb-6">Nos jeux</h2>
+    <div class="grid sm:grid-cols-2 gap-6">
+
+      <a href="/jeux/your-call" class="group border border-gray-200 rounded-2xl p-6 hover:border-orange-400 hover:shadow-sm transition-all">
+        <div class="w-12 h-12 bg-orange-100 rounded-xl mb-4 flex items-center justify-center text-2xl">📱</div>
+        <h3 class="text-xl font-semibold group-hover:text-orange-500 transition-colors">Your Call</h3>
+        <p class="text-gray-500 text-sm mt-2">Le jeu de questions où chaque réponse est votre décision. Affrontez vos amis dans des dilemmes hilarants.</p>
+        <span class="inline-block mt-4 text-sm font-medium text-orange-500">Découvrir →</span>
+      </a>
+
+      <a href="/jeux/classik" class="group border border-gray-200 rounded-2xl p-6 hover:border-orange-400 hover:shadow-sm transition-all">
+        <div class="w-12 h-12 bg-orange-100 rounded-xl mb-4 flex items-center justify-center text-2xl">🎯</div>
+        <h3 class="text-xl font-semibold group-hover:text-orange-500 transition-colors">Classik</h3>
+        <p class="text-gray-500 text-sm mt-2">Le quiz classique revisité. Des questions, des catégories, et la bonne dose de compétition entre amis.</p>
+        <span class="inline-block mt-4 text-sm font-medium text-orange-500">Découvrir →</span>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- Blog -->
+  {posts.length > 0 && (
+    <section class="mt-16">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-2xl font-bold">Derniers articles</h2>
+        <a href="/blog" class="text-sm text-orange-500 hover:underline">Voir tout →</a>
+      </div>
+      <div class="flex flex-col gap-4">
+        {posts.map(post => (
+          <a href={`/blog/${post.id}`} class="group flex flex-col sm:flex-row sm:items-center justify-between border border-gray-100 rounded-xl px-6 py-4 hover:border-orange-300 transition-all">
+            <div>
+              <h3 class="font-medium group-hover:text-orange-500 transition-colors">{post.data.title}</h3>
+              <p class="text-sm text-gray-500 mt-1">{post.data.description}</p>
+            </div>
+            <time class="text-xs text-gray-400 mt-2 sm:mt-0 sm:ml-6 shrink-0">
+              {post.data.date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}
+            </time>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+</Layout>

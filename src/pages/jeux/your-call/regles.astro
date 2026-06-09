@@ -1,0 +1,36 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import ProseSection from '../../../components/ProseSection.astro';
+---
+
+<Layout
+  title="Règles du jeu — Your Call"
+  description="Comment jouer à Your Call ? Découvrez les règles de ce jeu de dilemmes et de questions par Taco Game."
+>
+  <div class="max-w-2xl">
+    <a href="/jeux/your-call" class="text-sm text-gray-400 hover:text-gray-600 transition-colors">← Your Call</a>
+
+    <h1 class="text-3xl font-bold mt-6">Règles du jeu</h1>
+    <p class="text-gray-500 mt-2">Comment jouer à Your Call</p>
+
+    <ProseSection>
+      <h2>Principe</h2>
+      <p>Your Call est un jeu de questions à trancher en groupe. À chaque tour, un joueur doit répondre à un dilemme ou une question — et les autres joueurs doivent deviner sa réponse.</p>
+
+      <h2>Déroulement d'une partie</h2>
+      <ol>
+        <li>Un joueur est désigné "à la question" pour le round.</li>
+        <li>Une question s'affiche à l'écran. Ce joueur répond en secret.</li>
+        <li>Les autres joueurs parient sur sa réponse.</li>
+        <li>La révélation : la réponse apparaît. Les joueurs qui avaient juste marquent des points.</li>
+        <li>On passe au joueur suivant.</li>
+      </ol>
+
+      <h2>Score</h2>
+      <p>Chaque bonne prédiction rapporte des points. Le joueur avec le plus de points à la fin de la partie gagne.</p>
+
+      <h2>Conseils</h2>
+      <p>Plus vous connaissez les autres joueurs, mieux vous pouvez anticiper leurs réponses. Your Call révèle vite qui vous connaît vraiment !</p>
+    </ProseSection>
+  </div>
+</Layout>

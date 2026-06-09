@@ -1,0 +1,37 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import ProseSection from '../../../components/ProseSection.astro';
+const lastUpdated = "9 juin 2025";
+---
+
+<Layout
+  title="Politique de confidentialité — Your Call"
+  description="Politique de confidentialité de l'application Your Call par Taco Game."
+>
+  <div class="max-w-2xl">
+    <a href="/jeux/your-call" class="text-sm text-gray-400 hover:text-gray-600 transition-colors">← Your Call</a>
+
+    <h1 class="text-3xl font-bold mt-6">Politique de confidentialité</h1>
+    <p class="text-sm text-gray-400 mt-1">Your Call — Dernière mise à jour : {lastUpdated}</p>
+
+    <ProseSection>
+      <h2>1. Collecte des données</h2>
+      <p>Your Call ne collecte aucune donnée personnelle identifiable. L'application fonctionne entièrement en local sur votre appareil.</p>
+
+      <h2>2. Données analytiques</h2>
+      <p>Nous pouvons collecter des données anonymes d'utilisation (nombre de parties lancées, crashs) via des outils tiers afin d'améliorer l'application. Ces données ne permettent pas de vous identifier.</p>
+
+      <h2>3. Publicité</h2>
+      <p>Your Call peut afficher des publicités. Les partenaires publicitaires peuvent collecter des identifiants publicitaires conformément à leur propre politique de confidentialité. Vous pouvez limiter le suivi publicitaire dans les paramètres de votre appareil.</p>
+
+      <h2>4. Partage des données</h2>
+      <p>Nous ne vendons, n'échangeons, ni ne transférons vos données à des tiers, sauf dans le cadre des services tiers mentionnés ci-dessus.</p>
+
+      <h2>5. Mineurs</h2>
+      <p>L'application n'est pas destinée aux enfants de moins de 13 ans. Nous ne collectons pas sciemment de données provenant d'enfants.</p>
+
+      <h2>6. Contact</h2>
+      <p>Pour toute question relative à cette politique : <a href="mailto:contact@taco-game.com">contact@taco-game.com</a></p>
+    </ProseSection>
+  </div>
+</Layout>

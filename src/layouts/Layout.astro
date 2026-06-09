@@ -1,0 +1,68 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+}
+
+const { title, description = "Taco Game — Studio de jeux mobiles", image = "/og-default.png" } = Astro.props;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="canonical" href={canonicalURL} />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={new URL(image, Astro.site)} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+  </head>
+  <body class="bg-white text-gray-900 font-sans antialiased">
+    <header class="border-b border-gray-100">
+      <div class="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between">
+        <a href="/" class="text-xl font-bold tracking-tight hover:text-orange-500 transition-colors">
+          Taco Game
+        </a>
+        <nav class="flex gap-6 text-sm text-gray-600">
+          <a href="/jeux/your-call" class="hover:text-gray-900 transition-colors">Your Call</a>
+          <a href="/jeux/classik" class="hover:text-gray-900 transition-colors">Classik</a>
+          <a href="/blog" class="hover:text-gray-900 transition-colors">Blog</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-6 py-12">
+      <slot />
+    </main>
+
+    <footer class="border-t border-gray-100 mt-20">
+      <div class="max-w-4xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-500">
+        <p>© {new Date().getFullYear()} Taco Game. Tous droits réservés.</p>
+        <nav class="flex gap-6">
+          <a href="/jeux/your-call/politique-confidentialite" class="hover:text-gray-900 transition-colors">Confidentialité Your Call</a>
+          <a href="/jeux/classik/politique-confidentialite" class="hover:text-gray-900 transition-colors">Confidentialité Classik</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
