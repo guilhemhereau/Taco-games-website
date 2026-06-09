@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import ProseSection from '../../components/ProseSection.astro';
 import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -17,17 +18,16 @@ const { Content } = await render(post);
 <Layout
   title={`${post.data.title} — Taco Game`}
   description={post.data.description}
+  narrow
 >
-  <div class="max-w-2xl">
-    <a href="/blog" class="text-sm text-gray-400 hover:text-gray-600 transition-colors">← Blog</a>
+  <a href="/blog" class="text-sm transition-colors hover:text-white" style="color: #6666aa;">← Blog</a>
 
-    <h1 class="text-3xl font-bold mt-6">{post.data.title}</h1>
-    <time class="text-sm text-gray-400 mt-2 block">
-      {post.data.date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}
-    </time>
+  <h1 class="text-3xl font-bold mt-6 text-white">{post.data.title}</h1>
+  <time class="text-sm mt-2 block" style="color: #6666aa;">
+    {post.data.date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}
+  </time>
 
-    <article class="mt-8 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:mt-8 [&_h2]:mb-3 [&_h2]:text-gray-800 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:mt-6 [&_h3]:mb-2 [&_h3]:text-gray-700 [&_p]:text-gray-600 [&_p]:leading-relaxed [&_p]:mb-4 [&_ul]:list-disc [&_ul]:list-inside [&_ul]:text-gray-600 [&_ul]:space-y-1 [&_ul]:mb-4 [&_ol]:list-decimal [&_ol]:list-inside [&_ol]:text-gray-600 [&_ol]:space-y-1 [&_ol]:mb-4 [&_a]:text-orange-500 [&_a:hover]:underline [&_strong]:font-semibold [&_strong]:text-gray-800 [&_blockquote]:border-l-4 [&_blockquote]:border-orange-300 [&_blockquote]:pl-4 [&_blockquote]:italic [&_blockquote]:text-gray-500 [&_blockquote]:my-4">
-      <Content />
-    </article>
-  </div>
+  <ProseSection>
+    <Content />
+  </ProseSection>
 </Layout>

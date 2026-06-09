@@ -1,13 +1,15 @@
 ---
 import '../styles/global.css';
+import '@fontsource/luckiest-guy';
 
 interface Props {
   title: string;
   description?: string;
   image?: string;
+  narrow?: boolean;
 }
 
-const { title, description = "Taco Game — Studio de jeux mobiles", image = "/og-default.png" } = Astro.props;
+const { title, description = "Taco Game — Studio de jeux mobiles", image = "/og-default.png", narrow = false } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -37,32 +39,106 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
   </head>
-  <body class="bg-white text-gray-900 font-sans antialiased">
-    <header class="border-b border-gray-100">
-      <div class="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between">
-        <a href="/" class="text-xl font-bold tracking-tight hover:text-orange-500 transition-colors">
-          Taco Game
+  <body class="font-sans antialiased" style="background-color: #0f0f1a; color: #e2e2f0;">
+
+    <header style="background-color: #13131f; border-bottom: 1px solid #1e1e30;">
+      <div class="max-w-5xl mx-auto px-6 py-3 grid grid-cols-3 items-center">
+
+        <!-- Gauche : bouton hamburger -->
+        <div>
+          <button id="menu-btn" aria-label="Menu" style="background: none; border: none; cursor: pointer; padding: 4px; display: flex; flex-direction: column; gap: 5px;">
+            <span style="display: block; width: 22px; height: 2px; border-radius: 2px; background-color: #9999bb;"></span>
+            <span style="display: block; width: 22px; height: 2px; border-radius: 2px; background-color: #9999bb;"></span>
+            <span style="display: block; width: 22px; height: 2px; border-radius: 2px; background-color: #9999bb;"></span>
+          </button>
+        </div>
+
+        <!-- Centre : logo tacot + nom -->
+        <a href="/" class="flex flex-col items-center gap-1 transition-opacity hover:opacity-75">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 54" width="72" height="44" aria-hidden="true">
+            <!-- Marchepieds -->
+            <rect x="14" y="31" width="56" height="3" rx="1" fill="#8a1810"/>
+            <!-- Aile arrière -->
+            <path d="M6 32 Q18 19 30 32" fill="#b82018"/>
+            <!-- Aile avant -->
+            <path d="M52 32 Q64 19 76 32" fill="#b82018"/>
+            <!-- Carrosserie -->
+            <rect x="6" y="17" width="70" height="15" rx="2" fill="#d42820"/>
+            <!-- Cabine (droite, haute) -->
+            <rect x="21" y="4" width="44" height="13" rx="1" fill="#b82018"/>
+            <!-- Vitre -->
+            <rect x="25" y="7" width="36" height="8" rx="1" fill="#1a2840"/>
+            <!-- Radiateur avant -->
+            <rect x="75" y="19" width="5" height="11" rx="1" fill="#8a1810"/>
+            <!-- Tige phare -->
+            <line x1="75" y1="19" x2="81" y2="14" stroke="#8a1810" stroke-width="2" stroke-linecap="round"/>
+            <!-- Phare -->
+            <circle cx="82" cy="13" r="4" fill="#ffe090"/>
+            <circle cx="82" cy="13" r="2.5" fill="#fffbd0"/>
+            <!-- Roue arrière à rayons -->
+            <g transform="translate(18,39)">
+              <circle r="11" fill="#1e1e1e"/>
+              <line x1="0" y1="-10" x2="0" y2="10" stroke="#555" stroke-width="1.5"/>
+              <line x1="-10" y1="0" x2="10" y2="0" stroke="#555" stroke-width="1.5"/>
+              <line x1="-7" y1="-7" x2="7" y2="7" stroke="#555" stroke-width="1.5"/>
+              <line x1="7" y1="-7" x2="-7" y2="7" stroke="#555" stroke-width="1.5"/>
+              <circle r="3" fill="#444"/>
+              <circle r="1.5" fill="#777"/>
+            </g>
+            <!-- Roue avant à rayons -->
+            <g transform="translate(64,39)">
+              <circle r="11" fill="#1e1e1e"/>
+              <line x1="0" y1="-10" x2="0" y2="10" stroke="#555" stroke-width="1.5"/>
+              <line x1="-10" y1="0" x2="10" y2="0" stroke="#555" stroke-width="1.5"/>
+              <line x1="-7" y1="-7" x2="7" y2="7" stroke="#555" stroke-width="1.5"/>
+              <line x1="7" y1="-7" x2="-7" y2="7" stroke="#555" stroke-width="1.5"/>
+              <circle r="3" fill="#444"/>
+              <circle r="1.5" fill="#777"/>
+            </g>
+          </svg>
+          <span style="font-family: 'Luckiest Guy', cursive; font-size: 13px; letter-spacing: 3px; color: #ff6b2b;">TACO GAME</span>
         </a>
-        <nav class="flex gap-6 text-sm text-gray-600">
-          <a href="/jeux/your-call" class="hover:text-gray-900 transition-colors">Your Call</a>
-          <a href="/jeux/classik" class="hover:text-gray-900 transition-colors">Classik</a>
-          <a href="/blog" class="hover:text-gray-900 transition-colors">Blog</a>
+
+        <!-- Droite : nav -->
+        <nav class="hidden md:flex gap-6 text-sm justify-end" style="color: #9999bb;">
+          <a href="/jeux/your-call" class="transition-colors hover:text-white">Your Call</a>
+          <a href="/jeux/classik" class="transition-colors hover:text-white">Classik</a>
+          <a href="/blog" class="transition-colors hover:text-white">Blog</a>
         </nav>
+
+      </div>
+
+      <!-- Menu mobile déroulant -->
+      <div id="mobile-nav" style="display: none; flex-direction: column; gap: 12px; padding: 0 24px 16px; border-top: 1px solid #1e1e30;">
+        <a href="/jeux/your-call" class="pt-3 text-sm transition-colors hover:text-white" style="color: #9999bb;">Your Call</a>
+        <a href="/jeux/classik" class="text-sm transition-colors hover:text-white" style="color: #9999bb;">Classik</a>
+        <a href="/blog" class="text-sm transition-colors hover:text-white" style="color: #9999bb;">Blog</a>
       </div>
     </header>
 
-    <main class="max-w-4xl mx-auto px-6 py-12">
+    <main class={`${narrow ? 'max-w-2xl' : 'max-w-5xl'} mx-auto px-6 py-10`}>
       <slot />
     </main>
 
-    <footer class="border-t border-gray-100 mt-20">
-      <div class="max-w-4xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-500">
+    <footer class="mt-20" style="border-top: 1px solid #1e1e30; background-color: #13131f;">
+      <div class="max-w-5xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm" style="color: #6666aa;">
         <p>© {new Date().getFullYear()} Taco Game. Tous droits réservés.</p>
         <nav class="flex gap-6">
-          <a href="/jeux/your-call/politique-confidentialite" class="hover:text-gray-900 transition-colors">Confidentialité Your Call</a>
-          <a href="/jeux/classik/politique-confidentialite" class="hover:text-gray-900 transition-colors">Confidentialité Classik</a>
+          <a href="/jeux/your-call/politique-confidentialite" class="transition-colors hover:text-white">Confidentialité Your Call</a>
+          <a href="/jeux/classik/politique-confidentialite" class="transition-colors hover:text-white">Confidentialité Classik</a>
         </nav>
       </div>
     </footer>
+
+    <script>
+      const btn = document.getElementById('menu-btn');
+      const nav = document.getElementById('mobile-nav');
+      btn?.addEventListener('click', () => {
+        if (!nav) return;
+        const isOpen = nav.style.display === 'flex';
+        nav.style.display = isOpen ? 'none' : 'flex';
+      });
+    </script>
+
   </body>
 </html>

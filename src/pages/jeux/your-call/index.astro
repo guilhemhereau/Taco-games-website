@@ -1,44 +1,44 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
+import YourCallLogo from '../../../components/YourCallLogo.astro';
 ---
 
 <Layout
   title="Your Call — Taco Game"
-  description="Your Call est le jeu mobile de dilemmes et de questions à trancher entre amis. Disponible sur iOS et Android."
+  description="Your Call est le quiz de l'honnêteté. Un thème, une auto-évaluation de 1 à 10, une question à ta hauteur — et les points pour le prouver."
+  narrow
 >
-  <div class="max-w-2xl">
-    <a href="/" class="text-sm text-gray-400 hover:text-gray-600 transition-colors">← Accueil</a>
+  <a href="/" class="text-sm transition-colors hover:text-white" style="color: #6666aa;">← Accueil</a>
 
-    <div class="mt-6 flex items-center gap-4">
-      <div class="w-16 h-16 bg-orange-100 rounded-2xl flex items-center justify-center text-3xl">📱</div>
-      <div>
-        <h1 class="text-3xl font-bold">Your Call</h1>
-        <p class="text-gray-500 text-sm mt-1">par Taco Game</p>
-      </div>
+  <div class="mt-6 flex items-center gap-4">
+    <YourCallLogo />
+    <div>
+      <h1 class="text-3xl font-bold text-white">Your Call</h1>
+      <p class="text-sm mt-1" style="color: #6666aa;">par Taco Game</p>
     </div>
+  </div>
 
-    <p class="mt-6 text-gray-600 text-lg leading-relaxed">
-      Your Call est un jeu de dilemmes et de questions à trancher en groupe. Chaque round, un joueur doit choisir — et les autres devinent sa réponse. Simple, drôle, et parfait pour animer une soirée.
-    </p>
+  <p class="mt-6 text-lg leading-relaxed" style="color: #9999bb;">
+    Your Call, c'est le quiz de l'honnêteté — ou de l'audace. Un thème est révélé, tu te notes de 1 à 10 selon ton niveau, et tu réponds à la question correspondante en 15 secondes. Plus tu te notes haut, plus tu gagnes de points… mais plus la question est coriace. Bonus stratégiques inclus pour ceux qui veulent gagner sans trop souffrir.
+  </p>
 
-    <!-- Liens stores -->
-    <div class="mt-8 flex gap-4 flex-wrap">
-      <a href="#" class="inline-flex items-center gap-2 bg-black text-white px-5 py-3 rounded-xl text-sm font-medium hover:bg-gray-800 transition-colors">
-        App Store
-      </a>
-      <a href="#" class="inline-flex items-center gap-2 bg-black text-white px-5 py-3 rounded-xl text-sm font-medium hover:bg-gray-800 transition-colors">
-        Google Play
-      </a>
-    </div>
+  <!-- Liens stores -->
+  <div class="mt-8 flex gap-4 flex-wrap">
+    <a href="#" class="inline-flex items-center gap-2 text-white px-5 py-3 rounded-xl text-sm font-semibold transition-opacity hover:opacity-80" style="background-color: #ff6b2b;">
+      App Store
+    </a>
+    <a href="#" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold transition-colors hover:text-white" style="background-color: #1a1a2e; border: 1px solid #2a2a45; color: #9999bb;">
+      Google Play
+    </a>
+  </div>
 
-    <!-- Liens légaux -->
-    <div class="mt-12 pt-8 border-t border-gray-100 flex gap-6 text-sm">
-      <a href="/jeux/your-call/politique-confidentialite" class="text-gray-500 hover:text-gray-900 transition-colors">
-        Politique de confidentialité
-      </a>
-      <a href="/jeux/your-call/regles" class="text-gray-500 hover:text-gray-900 transition-colors">
-        Règles du jeu
-      </a>
-    </div>
+  <!-- Liens légaux -->
+  <div class="mt-12 pt-8 flex gap-6 text-sm" style="border-top: 1px solid #1e1e30;">
+    <a href="/jeux/your-call/politique-confidentialite" class="transition-colors hover:text-white" style="color: #6666aa;">
+      Politique de confidentialité
+    </a>
+    <a href="/jeux/your-call/regles" class="transition-colors hover:text-white" style="color: #6666aa;">
+      Règles du jeu
+    </a>
   </div>
 </Layout>

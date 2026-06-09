@@ -5,40 +5,39 @@ import Layout from '../../../layouts/Layout.astro';
 <Layout
   title="Classik — Taco Game"
   description="Classik est le jeu de quiz mobile par Taco Game. Des questions, des catégories, et la bonne dose de compétition entre amis."
+  narrow
 >
-  <div class="max-w-2xl">
-    <a href="/" class="text-sm text-gray-400 hover:text-gray-600 transition-colors">← Accueil</a>
+  <a href="/" class="text-sm transition-colors hover:text-white" style="color: #6666aa;">← Accueil</a>
 
-    <div class="mt-6 flex items-center gap-4">
-      <div class="w-16 h-16 bg-orange-100 rounded-2xl flex items-center justify-center text-3xl">🎯</div>
-      <div>
-        <h1 class="text-3xl font-bold">Classik</h1>
-        <p class="text-gray-500 text-sm mt-1">par Taco Game</p>
-      </div>
+  <div class="mt-6 flex items-center gap-4">
+    <div class="w-16 h-16 rounded-2xl flex items-center justify-center text-3xl" style="background-color: #1a2a0e;">🎯</div>
+    <div>
+      <h1 class="text-3xl font-bold text-white">Classik</h1>
+      <p class="text-sm mt-1" style="color: #6666aa;">par Taco Game</p>
     </div>
+  </div>
 
-    <p class="mt-6 text-gray-600 text-lg leading-relaxed">
-      Classik est un jeu de quiz qui revisite les grandes catégories de culture générale. Affrontez vos amis dans des rounds rapides, testez vos connaissances, et remportez la couronne.
-    </p>
+  <p class="mt-6 text-lg leading-relaxed" style="color: #9999bb;">
+    Classik est un jeu de quiz qui revisite les grandes catégories de culture générale. Affrontez vos amis dans des rounds rapides, testez vos connaissances, et remportez la couronne.
+  </p>
 
-    <!-- Liens stores -->
-    <div class="mt-8 flex gap-4 flex-wrap">
-      <a href="#" class="inline-flex items-center gap-2 bg-black text-white px-5 py-3 rounded-xl text-sm font-medium hover:bg-gray-800 transition-colors">
-        App Store
-      </a>
-      <a href="#" class="inline-flex items-center gap-2 bg-black text-white px-5 py-3 rounded-xl text-sm font-medium hover:bg-gray-800 transition-colors">
-        Google Play
-      </a>
-    </div>
+  <!-- Liens stores -->
+  <div class="mt-8 flex gap-4 flex-wrap">
+    <a href="#" class="inline-flex items-center gap-2 text-white px-5 py-3 rounded-xl text-sm font-semibold transition-opacity hover:opacity-80" style="background-color: #ff6b2b;">
+      App Store
+    </a>
+    <a href="#" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold transition-colors hover:text-white" style="background-color: #1a1a2e; border: 1px solid #2a2a45; color: #9999bb;">
+      Google Play
+    </a>
+  </div>
 
-    <!-- Liens légaux -->
-    <div class="mt-12 pt-8 border-t border-gray-100 flex gap-6 text-sm">
-      <a href="/jeux/classik/politique-confidentialite" class="text-gray-500 hover:text-gray-900 transition-colors">
-        Politique de confidentialité
-      </a>
-      <a href="/jeux/classik/regles" class="text-gray-500 hover:text-gray-900 transition-colors">
-        Règles du jeu
-      </a>
-    </div>
+  <!-- Liens légaux -->
+  <div class="mt-12 pt-8 flex gap-6 text-sm" style="border-top: 1px solid #1e1e30;">
+    <a href="/jeux/classik/politique-confidentialite" class="transition-colors hover:text-white" style="color: #6666aa;">
+      Politique de confidentialité
+    </a>
+    <a href="/jeux/classik/regles" class="transition-colors hover:text-white" style="color: #6666aa;">
+      Règles du jeu
+    </a>
   </div>
 </Layout>
