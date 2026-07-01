@@ -4,9 +4,12 @@ interface Props {
 }
 const { basePath } = Astro.props;
 ---
-<div class="flex gap-6 text-sm">
+<div class="flex flex-wrap gap-6 text-sm">
   <a href={`${basePath}/politique-confidentialite`} class="transition-colors hover:text-brand text-ink-light">
     Politique de confidentialité
+  </a>
+  <a href={`${basePath}/conditions-generales`} class="transition-colors hover:text-brand text-ink-light">
+    Conditions générales
   </a>
   <a href={`${basePath}/regles`} class="transition-colors hover:text-brand text-ink-light">
     Règles du jeu
