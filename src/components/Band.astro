@@ -1,0 +1,15 @@
+---
+interface Props {
+  bg?: string;
+  compact?: boolean;
+  xl?: boolean;
+  id?: string;
+}
+const { bg = 'bg-cream', compact = false, xl = false, id } = Astro.props;
+const py = xl ? 'py-48' : compact ? 'py-10' : 'py-32';
+---
+<section id={id} class={`${bg} scroll-mt-20`}>
+  <div class={`max-w-7xl mx-auto px-6 sm:px-10 ${py}`}>
+    <slot />
+  </div>
+</section>

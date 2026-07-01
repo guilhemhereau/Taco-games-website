@@ -1,0 +1,12 @@
+---
+interface Props {
+  icon: string;
+  title: string;
+}
+const { icon, title } = Astro.props;
+---
+<div class="card rounded-2xl p-5">
+  <div class="w-10 h-10 rounded-xl flex items-center justify-center text-xl mb-3 bg-beige">{icon}</div>
+  <h3 class="font-bold text-ink mb-1">{title}</h3>
+  <p class="text-sm text-ink-light leading-relaxed"><slot /></p>
+</div>

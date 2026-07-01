@@ -1,0 +1,63 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Band from '../../../components/Band.astro';
+import FeatureCard from '../../../components/FeatureCard.astro';
+import StepList from '../../../components/StepList.astro';
+import Top10Logo from '../../../components/Top10Logo.astro';
+import GameHero from '../../../components/GameHero.astro';
+import LegalLinks from '../../../components/LegalLinks.astro';
+
+const steps = [
+  "Choisissez une catégorie ou lancez un mode aléatoire.",
+  "Une question s'affiche avec plusieurs propositions.",
+  "Sélectionnez votre réponse avant la fin du chronomètre.",
+  "La bonne réponse est révélée avec une explication, puis place au round suivant.",
+];
+---
+
+<Layout
+  title="Top 10 — Taco Game"
+  description="Top 10 est le jeu de quiz mobile par Taco Game. Des questions, des catégories, et la bonne dose de compétition entre amis."
+  fullBleed
+>
+  <!-- Hero -->
+  <Band bg="bg-amber">
+    <GameHero
+      title="Top 10"
+      description="Top 10 est un jeu de quiz qui revisite les grandes catégories de culture générale. Affrontez vos amis dans des rounds rapides, testez vos connaissances, et remportez la couronne."
+    >
+      <Top10Logo slot="logo" />
+    </GameHero>
+  </Band>
+
+  <!-- Fonctionnalités -->
+  <Band bg="bg-beige">
+    <h2 class="text-xl font-bold mb-5 text-ink">Fonctionnalités</h2>
+    <div class="grid sm:grid-cols-2 gap-4">
+      <FeatureCard icon="📚" title="Catégories variées">
+        Foot, cinéma, gastronomie, culture générale… de quoi contenter tout le monde autour de la table.
+      </FeatureCard>
+      <FeatureCard icon="⏱️" title="Chrono qui met la pression">
+        Chaque question a un temps limité — répondez vite pour ne pas rater le coche.
+      </FeatureCard>
+      <FeatureCard icon="⚡" title="Bonus de rapidité">
+        Plus vous répondez tôt, plus vous marquez de points sur une bonne réponse.
+      </FeatureCard>
+      <FeatureCard icon="🎮" title="Solo ou entre amis">
+        Battez votre meilleur score seul, ou affrontez vos proches en local.
+      </FeatureCard>
+    </div>
+  </Band>
+
+  <!-- Comment ça marche -->
+  <Band bg="bg-amber">
+    <h2 class="text-xl font-bold mb-5 text-white">Comment ça marche</h2>
+    <StepList steps={steps} circleBg="bg-rose" circleText="text-white" stepText="text-white/90" />
+    <a href="/jeux/top-10/regles" class="inline-block mt-6 text-sm font-semibold text-white/90 hover:opacity-75">Voir les règles complètes →</a>
+  </Band>
+
+  <!-- Liens légaux -->
+  <Band bg="bg-beige" compact>
+    <LegalLinks basePath="/jeux/top-10" />
+  </Band>
+</Layout>

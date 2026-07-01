@@ -1,1 +1,57 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: 'Montserrat Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-cream: #fff8ec;
+  --color-ink: #2b1b12;
+  --color-ink-light: #6b5847;
+  --color-border: #ecd9b8;
+
+  --color-brand: #e43d12;
+  --color-beige: #f2f0e9;
+  --color-amber: #efb11d;
+  --color-rose: #d6536d;
+  --color-rose-light: #ffa2b6;
+
+  --color-primary: #e63946;
+  --color-primary-shadow: #ac2b34;
+  --color-secondary: #1d3557;
+  --color-secondary-shadow: #162841;
+}
+
+.card,
+.blog-item {
+  background-color: #fff;
+  border: 3px solid var(--color-rose);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.card:hover,
+.blog-item:hover {
+  box-shadow: 0 6px 20px rgba(214, 83, 109, 0.3);
+  transform: translateY(-2px);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  color: #fff;
+  box-shadow: 5px 5px 0 0 var(--btn-shadow);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 3px 3px 0 0 var(--btn-shadow);
+}
+.btn-primary {
+  background-color: var(--color-primary);
+  --btn-shadow: var(--color-primary-shadow);
+}
+.btn-secondary {
+  background-color: var(--color-secondary);
+  --btn-shadow: var(--color-secondary-shadow);
+}

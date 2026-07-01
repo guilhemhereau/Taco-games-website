@@ -1,0 +1,17 @@
+---
+interface Props {
+  steps: string[];
+  circleBg?: string;
+  circleText?: string;
+  stepText?: string;
+}
+const { steps, circleBg = 'bg-rose', circleText = 'text-white', stepText = 'text-ink-light' } = Astro.props;
+---
+<ol class="flex flex-col gap-4">
+  {steps.map((step, i) => (
+    <li class="flex gap-4 items-start">
+      <span class={`shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold ${circleBg} ${circleText}`}>{i + 1}</span>
+      <p class={`text-sm leading-relaxed pt-1 ${stepText}`}>{step}</p>
+    </li>
+  ))}
+</ol>

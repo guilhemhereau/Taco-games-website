@@ -1,44 +1,63 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
+import Band from '../../../components/Band.astro';
 import YourCallLogo from '../../../components/YourCallLogo.astro';
+import FeatureCard from '../../../components/FeatureCard.astro';
+import StepList from '../../../components/StepList.astro';
+import GameHero from '../../../components/GameHero.astro';
+import LegalLinks from '../../../components/LegalLinks.astro';
+
+const steps = [
+  "Un thème est révélé — Foot, Gastronomie, Cinéma…",
+  "Le joueur actif se note de 1 à 10 selon son niveau sur ce thème.",
+  "La question correspondant à son niveau s'affiche, et il répond oralement en 15 secondes.",
+  "Bonne réponse → il gagne sa note en points. Mauvaise réponse → 0 point.",
+];
 ---
 
 <Layout
   title="Your Call — Taco Game"
   description="Your Call est le quiz de l'honnêteté. Un thème, une auto-évaluation de 1 à 10, une question à ta hauteur — et les points pour le prouver."
-  narrow
+  fullBleed
 >
-  <a href="/" class="text-sm transition-colors hover:text-white" style="color: #6666aa;">← Accueil</a>
+  <!-- Hero -->
+  <Band bg="bg-amber">
+    <GameHero
+      title="Your Call"
+      description="Your Call, c'est le quiz de l'honnêteté — ou de l'audace. Un thème est révélé, tu te notes de 1 à 10 selon ton niveau, et tu réponds à la question correspondante en 15 secondes. Plus tu te notes haut, plus tu gagnes de points… mais plus la question est coriace."
+    >
+      <YourCallLogo slot="logo" />
+    </GameHero>
+  </Band>
 
-  <div class="mt-6 flex items-center gap-4">
-    <YourCallLogo />
-    <div>
-      <h1 class="text-3xl font-bold text-white">Your Call</h1>
-      <p class="text-sm mt-1" style="color: #6666aa;">par Taco Game</p>
+  <!-- Fonctionnalités -->
+  <Band bg="bg-beige">
+    <h2 class="text-xl font-bold mb-5 text-ink">Fonctionnalités</h2>
+    <div class="grid sm:grid-cols-2 gap-4">
+      <FeatureCard icon="🎚️" title="Auto-évaluation de 1 à 10">
+        Choisis toi-même ton niveau de risque — plus tu vises haut, plus la question est difficile.
+      </FeatureCard>
+      <FeatureCard icon="📱" title="Le Maître du Jeu tourne">
+        Une personne gère l'appli et lit les questions, puis passe le téléphone au joueur suivant.
+      </FeatureCard>
+      <FeatureCard icon="🃏" title="4 bonus stratégiques">
+        Coup d'un soir, Grand Chelem, Mateur, Assurance Tout Risque — à utiliser une fois par partie.
+      </FeatureCard>
+      <FeatureCard icon="🏁" title="Score cible configurable">
+        Parties courtes ou longues : premier arrivé entre 50 et 100 points selon la config choisie.
+      </FeatureCard>
     </div>
-  </div>
+  </Band>
 
-  <p class="mt-6 text-lg leading-relaxed" style="color: #9999bb;">
-    Your Call, c'est le quiz de l'honnêteté — ou de l'audace. Un thème est révélé, tu te notes de 1 à 10 selon ton niveau, et tu réponds à la question correspondante en 15 secondes. Plus tu te notes haut, plus tu gagnes de points… mais plus la question est coriace. Bonus stratégiques inclus pour ceux qui veulent gagner sans trop souffrir.
-  </p>
-
-  <!-- Liens stores -->
-  <div class="mt-8 flex gap-4 flex-wrap">
-    <a href="#" class="inline-flex items-center gap-2 text-white px-5 py-3 rounded-xl text-sm font-semibold transition-opacity hover:opacity-80" style="background-color: #ff6b2b;">
-      App Store
-    </a>
-    <a href="#" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold transition-colors hover:text-white" style="background-color: #1a1a2e; border: 1px solid #2a2a45; color: #9999bb;">
-      Google Play
-    </a>
-  </div>
+  <!-- Comment ça marche -->
+  <Band bg="bg-amber">
+    <h2 class="text-xl font-bold mb-5 text-white">Comment ça marche</h2>
+    <StepList steps={steps} circleBg="bg-rose" circleText="text-white" stepText="text-white/90" />
+    <a href="/jeux/your-call/regles" class="inline-block mt-6 text-sm font-semibold text-white/90 hover:opacity-75">Voir les règles complètes →</a>
+  </Band>
 
   <!-- Liens légaux -->
-  <div class="mt-12 pt-8 flex gap-6 text-sm" style="border-top: 1px solid #1e1e30;">
-    <a href="/jeux/your-call/politique-confidentialite" class="transition-colors hover:text-white" style="color: #6666aa;">
-      Politique de confidentialité
-    </a>
-    <a href="/jeux/your-call/regles" class="transition-colors hover:text-white" style="color: #6666aa;">
-      Règles du jeu
-    </a>
-  </div>
+  <Band bg="bg-beige" compact>
+    <LegalLinks basePath="/jeux/your-call" />
+  </Band>
 </Layout>

@@ -1,90 +1,129 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Band from '../components/Band.astro';
 import YourCallLogo from '../components/YourCallLogo.astro';
+import Top10Logo from '../components/Top10Logo.astro';
+import ContactCard from '../components/ContactCard.astro';
 import { getCollection } from 'astro:content';
 
 const posts = (await getCollection('blog'))
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
   .slice(0, 3);
+
+const faq = [
+  {
+    q: "Les jeux Taco Game sont-ils gratuits ?",
+    a: "Oui, tous nos jeux sont gratuits à télécharger. Certains proposent des publicités ou des options pour améliorer l'expérience.",
+  },
+  {
+    q: "Sur quelles plateformes puis-je y jouer ?",
+    a: "Nos jeux sont disponibles sur iOS (App Store) et Android (Google Play).",
+  },
+  {
+    q: "À combien peut-on jouer ?",
+    a: "Ça dépend du jeu, mais nos jeux sont pensés pour être joués à plusieurs — entre amis, en famille ou en soirée.",
+  },
+  {
+    q: "Comment vous contacter ?",
+    a: "Par email à contact@taco-game.com — on répond à toutes les questions, suggestions et bugs remontés.",
+  },
+];
 ---
 
 <Layout
   title="Taco Game — Studio de jeux mobiles"
-  description="Taco Game crée des jeux mobiles fun et accessibles. Découvrez Your Call et Classik, nos applications disponibles sur iOS et Android."
+  description="Taco Game crée des jeux mobiles fun et accessibles. Découvrez Your Call et Top 10, nos applications disponibles sur iOS et Android."
+  fullBleed
 >
   <!-- Hero -->
-  <section class="text-center py-14">
-    <h1 class="text-4xl sm:text-5xl font-bold tracking-tight mb-4 text-white">
-      Des jeux mobiles qui font <span style="color: #ff6b2b;">bouger les soirées</span>
-    </h1>
-    <p class="text-lg max-w-xl mx-auto" style="color: #9999bb;">
-      Taco Game conçoit des jeux pour jouer ensemble, à table ou entre amis. Simple à prendre en main, impossible à lâcher.
-    </p>
-  </section>
+  <Band bg="bg-amber" xl>
+    <div class="text-center">
+      <h1 class="text-6xl sm:text-8xl font-extrabold tracking-tight mb-8 text-secondary">
+        Taco Games
+      </h1>
+      <a href="#jeux" class="btn btn-primary text-lg">Voir nos jeux</a>
+    </div>
+  </Band>
 
   <!-- Jeux -->
-  <section class="mt-4">
-    <h2 class="text-xl font-bold mb-5 text-white">Nos jeux</h2>
+  <Band bg="bg-beige" id="jeux">
+    <h2 class="text-xl font-bold mb-5 text-ink">Nos jeux</h2>
     <div class="grid sm:grid-cols-2 gap-5">
 
       <a href="/jeux/your-call" class="card rounded-2xl p-6 block">
-        <YourCallLogo class="mb-4" />
-        <h3 class="text-xl font-bold text-white mb-2">Your Call</h3>
-        <p class="text-sm leading-relaxed" style="color: #7777aa;">Tu te notes de 1 à 10 sur un thème, tu réponds à la question qui va avec — et tu assumes. Le jeu qui révèle enfin qui se surestime vraiment.</p>
-        <span class="inline-block mt-4 text-sm font-semibold" style="color: #ff6b2b;">Découvrir →</span>
+        <YourCallLogo class="mb-4 mx-auto" />
+        <h3 class="text-xl font-bold text-ink mb-2">Your Call</h3>
+        <p class="text-sm leading-relaxed text-ink-light">Tu te notes de 1 à 10 sur un thème, tu réponds à la question — et tu assumes. Parfait pour savoir qui se surestime vraiment.</p>
+        <span class="inline-block mt-4 text-sm font-semibold text-brand">Découvrir →</span>
       </a>
 
-      <a href="/jeux/classik" class="card rounded-2xl p-6 block">
-        <div class="w-14 h-14 rounded-2xl mb-4 flex items-center justify-center text-3xl" style="background-color: #1a2a0e;">🎯</div>
-        <h3 class="text-xl font-bold text-white mb-2">Classik</h3>
-        <p class="text-sm leading-relaxed" style="color: #7777aa;">Le quiz classique revisité. Des questions, des catégories, et la bonne dose de compétition entre amis.</p>
-        <span class="inline-block mt-4 text-sm font-semibold" style="color: #ff6b2b;">Découvrir →</span>
+      <a href="/jeux/top-10" class="card rounded-2xl p-6 block">
+        <Top10Logo class="mb-4 mx-auto" />
+        <h3 class="text-xl font-bold text-ink mb-2">Top 10</h3>
+        <p class="text-sm leading-relaxed text-ink-light">Des questions, des catégories, et la bonne dose de compétition. Le quiz qu'on sort à chaque réunion de famille.</p>
+        <span class="inline-block mt-4 text-sm font-semibold text-brand">Découvrir →</span>
       </a>
 
     </div>
-  </section>
+  </Band>
 
   <!-- Blog -->
   {posts.length > 0 && (
-    <section class="mt-14">
+    <Band bg="bg-amber">
       <div class="flex items-center justify-between mb-5">
         <h2 class="text-xl font-bold text-white">Derniers articles</h2>
-        <a href="/blog" class="text-sm font-medium transition-colors hover:opacity-80" style="color: #ff6b2b;">Voir tout →</a>
+        <a href="/blog" class="text-sm font-medium transition-opacity hover:opacity-75 text-white/90">Voir tout →</a>
       </div>
       <div class="flex flex-col gap-3">
         {posts.map(post => (
           <a href={`/blog/${post.id}`}
              class="blog-item flex flex-col sm:flex-row sm:items-center justify-between rounded-xl px-6 py-4">
             <div>
-              <h3 class="font-semibold text-white">{post.data.title}</h3>
-              <p class="text-sm mt-1" style="color: #7777aa;">{post.data.description}</p>
+              <h3 class="font-semibold text-ink">{post.data.title}</h3>
+              <p class="text-sm mt-1 text-ink-light">{post.data.description}</p>
             </div>
-            <time class="text-xs mt-2 sm:mt-0 sm:ml-6 shrink-0" style="color: #5555aa;">
+            <time class="text-xs mt-2 sm:mt-0 sm:ml-6 shrink-0 text-ink-light/70">
               {post.data.date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}
             </time>
           </a>
         ))}
       </div>
-    </section>
+    </Band>
   )}
-</Layout>
 
-<style>
-  .card {
-    background-color: #1a1a2e;
-    border: 1px solid #2a2a45;
-    transition: border-color 0.2s, box-shadow 0.2s;
-  }
-  .card:hover {
-    border-color: #ff6b2b;
-    box-shadow: 0 0 20px rgba(255, 107, 43, 0.15);
-  }
-  .blog-item {
-    background-color: #1a1a2e;
-    border: 1px solid #2a2a45;
-    transition: border-color 0.2s;
-  }
-  .blog-item:hover {
-    border-color: #ff6b2b;
-  }
-</style>
+  <!-- Contact -->
+  <Band bg="bg-beige" id="contact">
+    <h2 class="text-xl font-bold mb-5 text-ink">Contactez-nous</h2>
+    <div class="grid sm:grid-cols-3 gap-5 items-stretch">
+
+      <ContactCard>
+        <h3 class="font-bold mb-2">Une question ?</h3>
+        <p class="text-sm leading-relaxed text-white/85 mb-4">Suggestion, bug, partenariat — on lit tout.</p>
+        <a href="mailto:contact@taco-game.com" class="btn btn-secondary text-sm mt-auto self-center">
+          contact@taco-game.com
+        </a>
+      </ContactCard>
+
+      <ContactCard>
+        <h3 class="font-bold mb-2">Réseaux sociaux</h3>
+        <p class="text-sm leading-relaxed text-white/85">Bientôt disponible — on prépare nos comptes, restez à l'affût !</p>
+      </ContactCard>
+
+      <ContactCard>
+        <h3 class="font-bold mb-3">FAQ</h3>
+        <div class="flex flex-col gap-2">
+          {faq.map(item => (
+            <details class="group">
+              <summary class="text-sm font-semibold cursor-pointer list-none flex items-center justify-between gap-2">
+                {item.q}
+                <span class="text-white/80 group-open:rotate-45 transition-transform shrink-0">+</span>
+              </summary>
+              <p class="text-sm text-white/85 mt-2 leading-relaxed">{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </ContactCard>
+
+    </div>
+  </Band>
+</Layout>
